@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My ToDo List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="todo-container">
+
+    <!-- アプリのタイトル -->
+    <header class="app-header">
+      <img src="images/sample.png" alt="ToDoリストのイラスト">
+      <h1>My ToDo List</h1>
+      <p>今日やることを整理しよう！</p>
+    </header>
+
+    <!-- 今日の予定一覧ページ -->
+    <section id="todo-page" class="page">
+
+      <div class="top-buttons">
+        <button id="calendar-button" class="sub-button">カレンダーを見る</button>
+        <button id="open-add-button" class="main-button">＋ 予定を追加</button>
+      </div>
+
+      <!-- 予定一覧とゲームを横並びにする -->
+      <div class="dashboard">
+
+        <!-- 左側：今日の予定 -->
+        <section class="todo-panel">
+          <div class="list-header">
+            <h2>今日の予定</h2>
+            <p id="todo-count">残り 0 件</p>
+          </div>
+
+          <ul id="todo-list"></ul>
+          <p id="empty-message" class="empty-message">
+            今日の予定はありません。
+          </p>
+        </section>
+
+        <!-- 右側：世界建築チャレンジ -->
+        <aside class="game-panel">
+
+          <div class="game-heading">
+            <span class="game-subtitle">YOUR WORLD PROJECT</span>
+            <h2>🌍 世界建築チャレンジ</h2>
+            <p>今日のタスクをクリアして、世界に建造物を建てよう！</p>
+          </div>
+
+          <div class="globe-area">
+            <div class="globe">
+              <div id="globe-markers"></div>
+            </div>
+          </div>
+
+          <div class="game-status">
+            <p class="game-status-label">次に建設する建造物</p>
+
+            <div class="building-name">
+              <span id="building-icon">🗼</span>
+              <div>
+                <h3 id="building-title">東京タワー</h3>
+                <p id="building-country">日本</p>
+              </div>
+            </div>
+
+            <div class="progress-info">
+              <span>建設の進み具合</span>
+              <strong id="progress-number">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+              <div id="progress-fill"></div>
+            </div>
+
+            <p id="game-message" class="game-message">
+              タスクを1つクリアすると1％進みます！
+            </p>
+          </div>
+
+          <div class="completed-buildings">
+            <h3>完成した建造物</h3>
+            <p id="completed-count">0 / 10 完成</p>
+            <div id="completed-list" class="completed-list">
+              まだ建造物は完成していません。
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- 予定追加ページ -->
+    <section id="add-page" class="page" hidden>
+      <button id="add-back-button" class="back-button">← 戻る</button>
+
+      <div class="input-panel">
+        <h2>予定を追加</h2>
+
+        <div class="input-form">
+          <label for="todo-input">予定の内容</label>
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="例：英語の勉強"
+            maxlength="100"
+          >
+
+          <label for="todo-date">日付</label>
+          <input type="date" id="todo-date">
+
+          <label for="todo-time">時間</label>
+          <input type="time" id="todo-time">
+
+          <!-- ルーティーン設定 -->
+          <div class="routine-setting">
+            <label class="routine-check">
+              <input type="checkbox" id="routine-checkbox">
+              <span>ルーティーンとして登録する</span>
+            </label>
+
+            <div id="weekday-area" hidden>
+              <p class="weekday-title">繰り返す曜日を選択してください</p>
+
+              <div class="weekday-list">
+                <label><input type="checkbox" value="1" class="weekday-check"> 月</label>
+                <label><input type="checkbox" value="2" class="weekday-check"> 火</label>
+                <label><input type="checkbox" value="3" class="weekday-check"> 水</label>
+                <label><input type="checkbox" value="4" class="weekday-check"> 木</label>
+                <label><input type="checkbox" value="5" class="weekday-check"> 金</label>
+                <label><input type="checkbox" value="6" class="weekday-check"> 土</label>
+                <label><input type="checkbox" value="0" class="weekday-check"> 日</label>
+              </div>
+            </div>
+          </div>
+
+          <button id="save-button" class="main-button save-button">
+            追加する
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- カレンダーページ -->
+    <section id="calendar-page" class="page" hidden>
+      <button id="back-button" class="back-button">
+        ← ToDo一覧に戻る
+      </button>
+
+      <h2>カレンダー</h2>
+
+      <div class="calendar-navigation">
+        <button id="prev-month" class="month-button">◀</button>
+        <h3 id="calendar-title"></h3>
+        <button id="next-month" class="month-button">▶</button>
+      </div>
+
+      <div class="calendar-weekdays">
+        <span>月</span>
+        <span>火</span>
+        <span>水</span>
+        <span>木</span>
+        <span>金</span>
+        <span>土</span>
+        <span>日</span>
+      </div>
+
+      <div id="calendar-days" class="calendar-days"></div>
+
+      <div class="schedule-area">
+        <h3 id="selected-date-title"></h3>
+        <ul id="schedule-list"></ul>
+        <p id="schedule-empty" class="empty-message">
+          この日の予定はありません。
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
